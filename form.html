@@ -40,7 +40,6 @@
             margin-bottom: 30px;
         }
         
-        /* --- عناوين الأقسام --- */
         .section-title {
             font-size: 16px;
             font-weight: 700;
@@ -79,6 +78,25 @@
             background-color: #FFFFFF;
         }
         textarea { resize: vertical; min-height: 100px; }
+        
+        /* --- حقل كود المسوق مع التحقق --- */
+        .input-error {
+            border-color: #DC2626 !important;
+            background-color: #FEF2F2 !important;
+        }
+        .input-error-message {
+            color: #DC2626;
+            font-size: 12px;
+            margin-top: 6px;
+            display: none;
+        }
+        .input-error-message.visible {
+            display: block;
+        }
+        .input-valid {
+            border-color: #059669 !important;
+            background-color: #F0FDF4 !important;
+        }
         
         /* --- مربعات اختيار الخدمات --- */
         .service-checkbox {
@@ -125,7 +143,7 @@
             color: #64748B;
         }
         
-        /* --- صندوق الإقرار (يظهر شرطياً) --- */
+        /* --- صندوق الإقرار --- */
         .declaration-box {
             background: #FEF3C7;
             border: 1px solid #F59E0B;
@@ -294,7 +312,7 @@
         
         <div id="status-box" class="status-box"></div>
 
-        <form id="leads-form">
+        <form id="leads-form" novalidate>
             
             <!-- القسم الأول: بيانات التواصل -->
             <div class="section-title">بيانات التواصل والمنشأة</div>
@@ -312,6 +330,15 @@
             <div class="form-group">
                 <label for="company">اسم المنشأة (اختياري)</label>
                 <input type="text" id="company" placeholder="اسم المنشأة">
+            </div>
+
+            <!-- حقل كود المسوق (اختياري مع تحقق) -->
+            <div class="form-group">
+                <label for="marketer-code">كود المسوق (اختياري)</label>
+                <input type="text" id="marketer-code" placeholder="مثال: AH1234" autocomplete="off" maxlength="6">
+                <div class="input-error-message" id="marketer-error">
+                    ⚠️ الصيغة غير صحيحة. استخدم حرفين (A-Z) متبوعين بـ 4 أرقام.
+                </div>
             </div>
 
             <!-- القسم الثاني: فئات الخدمة -->
@@ -341,7 +368,7 @@
                 </div>
             </label>
 
-            <!-- صندوق الإقرار (يظهر عند اختيار الاستكشاف أو الأهداف بدون التشخيص) -->
+            <!-- صندوق الإقرار -->
             <div class="declaration-box" id="declaration-box">
                 <label>
                     <input type="checkbox" id="has-valid-diagnosis">
@@ -401,6 +428,37 @@
         const summaryItems = document.getElementById('summary-items');
         const summaryEmpty = document.getElementById('summary-empty');
         const summaryNote = document.getElementById('summary-note');
+
+        // عناصر كود المسوق
+        const marketerInput = document.getElementById('marketer-code');
+        const marketerError = document.getElementById('marketer-error');
+
+        // صيغة التحقق من كود المسوق: حرفين + 4 أرقام
+        const MARKETER_REGEX = /^[A-Z]{2}\d{4}$/;
+
+        // التحقق من كود المسوق عند الكتابة
+        marketerInput.addEventListener('input', function() {
+            // تحويل الحروف الصغيرة إلى كبيرة تلقائياً
+            this.value = this.value.toUpperCase();
+            
+            const value = this.value.trim();
+            
+            if (value === '') {
+                // حقل فارغ — مسموح (اختياري)
+                this.classList.remove('input-error', 'input-valid');
+                marketerError.classList.remove('visible');
+            } else if (MARKETER_REGEX.test(value)) {
+                // صيغة صحيحة
+                this.classList.remove('input-error');
+                this.classList.add('input-valid');
+                marketerError.classList.remove('visible');
+            } else {
+                // صيغة خاطئة
+                this.classList.add('input-error');
+                this.classList.remove('input-valid');
+                marketerError.classList.add('visible');
+            }
+        });
 
         // تحديث حالة التمييز البصري للبطاقات
         function updateCheckboxStyles() {
@@ -472,6 +530,11 @@
             if ((cbExploration.checked || cbGoals.checked) && !cbDiagnosis.checked && !cbValidDiagnosis.checked) {
                 return 'يرجى الإقرار بوجود تشخيص معتمد أو إضافة خدمة التشخيص.';
             }
+            // التحقق من كود المسوق (إذا أُدخل وكان خاطئاً)
+            const marketerValue = marketerInput.value.trim();
+            if (marketerValue !== '' && !MARKETER_REGEX.test(marketerValue)) {
+                return 'صيغة كود المسوق غير صحيحة. استخدم حرفين (A-Z) متبوعين بـ 4 أرقام.';
+            }
             return null;
         }
 
@@ -491,11 +554,14 @@
             submitBtn.disabled = true;
             submitBtn.textContent = 'جاري الإرسال...';
 
+            const marketerValue = marketerInput.value.trim().toUpperCase();
+
             const formData = {
                 name: document.getElementById('name').value.trim(),
                 email: document.getElementById('email').value.trim(),
                 company: document.getElementById('company').value.trim() || null,
                 notes: document.getElementById('notes').value.trim() || null,
+                marketer_code: marketerValue !== '' ? marketerValue : null,
                 service_diagnosis: cbDiagnosis.checked,
                 service_exploration: cbExploration.checked,
                 service_goals: cbGoals.checked,
@@ -516,6 +582,8 @@
                 updateCheckboxStyles();
                 updateDeclaration();
                 updateSummary();
+                marketerInput.classList.remove('input-error', 'input-valid');
+                marketerError.classList.remove('visible');
                 
                 setTimeout(() => {
                     window.location.href = 'thank-you.html';

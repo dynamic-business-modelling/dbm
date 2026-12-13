@@ -4,16 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
-  <!-- العنوان والوصف المحدثان (مختصران وقويان) -->
   <title>تحسين منشأتك اقتصادياً</title>
   <meta name="description" content="نبحث عن فرص تحسين منشأتك اقتصادياً." />
   
-  <!-- وسوم Open Graph لـ WhatsApp و Telegram -->
   <meta property="og:title" content="تحسين منشأتك اقتصادياً" />
   <meta property="og:description" content="نبحث عن فرص تحسين منشأتك اقتصادياً." />
   <meta property="og:type" content="website" />
   
-  <!-- خط Cairo الاحترافي للعربية -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -36,32 +33,129 @@
     h1 { 
       font-size: 36px; 
       font-weight: 800; 
-      margin-bottom: 40px; 
+      margin-bottom: 30px; 
       color: #0A2540;
       line-height: 1.4;
+      text-align: center;
     }
     .hero-text {
       font-size: 20px;
       color: #334155;
       font-weight: 500;
-      margin-bottom: 15px;
-      line-height: 1.8;
+      margin-bottom: 60px;
+      line-height: 1.9;
+      text-align: center;
     }
     .hero-text strong {
       color: #0A2540;
       font-weight: 700;
     }
-    .guarantee-heading {
-      font-size: 26px;
+    
+    /* --- قسم فئات الخدمات --- */
+    .services-section {
+      margin-top: 20px;
+    }
+    .section-title {
+      font-size: 24px;
       font-weight: 700;
       color: #0A2540;
-      margin: 25px 0 10px 0; 
       text-align: center;
-      display: block;
+      margin-bottom: 40px;
     }
+    
+    /* --- البطاقة الموحدة --- */
+    .service-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      border-color: #94A3B8;
+      box-shadow: 0 4px 12px rgba(10, 37, 64, 0.06);
+    }
+    
+    /* --- رأس البطاقة (الاسم + السعر) --- */
+    .service-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+    .service-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0A2540;
+      flex-shrink: 0;
+    }
+    .service-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0A2540;
+      white-space: nowrap;
+      unicode-bidi: isolate;
+      flex-shrink: 0;
+    }
+    
+    /* --- وصف الخدمة --- */
+    .service-description {
+      font-size: 17px;
+      color: #334155;
+      line-height: 1.9;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+    
+    /* --- القائمة النقطية داخل الوصف (للبطاقات التي تحتوي تفاصيل) --- */
+    .service-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+    }
+    .service-bullets li {
+      position: relative;
+      padding-right: 20px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: #334155;
+      line-height: 1.8;
+    }
+    .service-bullets li::before {
+      content: '•';
+      position: absolute;
+      right: 0;
+      color: #0A2540;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .service-bullets li strong {
+      color: #0A2540;
+      font-weight: 600;
+    }
+    
+    /* --- سطر شرط الأهلية (موحّد في أسفل كل بطاقة) --- */
+    .service-note {
+      font-size: 14px;
+      color: #64748B;
+      line-height: 1.7;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 14px;
+      margin-top: auto;
+    }
+    .service-note strong {
+      color: #0A2540;
+      font-weight: 600;
+    }
+    
+    /* --- زر الإجراء العام --- */
     .cta-container {
       text-align: center;
-      margin-top: 40px;
+      margin-top: 60px;
       margin-bottom: 40px;
     }
     .cta-button {
@@ -80,6 +174,8 @@
       transform: translateY(-2px);
       box-shadow: 0 10px 25px rgba(10, 37, 64, 0.2);
     }
+    
+    /* --- شارة الثقة --- */
     .trust-badge {
       text-align: center;
       font-size: 14px;
@@ -88,7 +184,6 @@
       padding-top: 30px;
       border-top: 1px solid #E2E8F0;
     }
-    /* --- تنسيق رابط سياسة الخصوصية الجديد --- */
     .privacy-link {
       display: inline-block;
       margin-top: 12px;
@@ -103,11 +198,20 @@
     
     @media (max-width: 768px) {
       .container { padding: 50px 20px; }
-      h1 { font-size: 28px; margin-bottom: 30px; }
-      .hero-text { font-size: 18px; margin-bottom: 10px; }
-      .guarantee-heading { font-size: 22px; margin: 20px 0 10px 0; }
-      .cta-container { margin-top: 30px; margin-bottom: 30px; }
-      .trust-badge { margin-top: 40px; }
+      h1 { font-size: 28px; margin-bottom: 20px; }
+      .hero-text { font-size: 18px; margin-bottom: 40px; }
+      .section-title { font-size: 22px; margin-bottom: 30px; }
+      .service-card { padding: 24px 20px; }
+      .service-header { 
+        flex-direction: column; 
+        gap: 8px; 
+        align-items: flex-start;
+      }
+      .service-name { font-size: 20px; }
+      .service-price { font-size: 18px; }
+      .service-description { font-size: 16px; }
+      .service-bullets li { font-size: 15px; }
+      .cta-container { margin-top: 40px; }
     }
   </style>
 </head>
@@ -115,32 +219,75 @@
 
   <div class="container">
     
-    <!-- الواجهة الرئيسية بالنص المعتمد تماماً -->
-    <header style="text-align: center; margin-top: 40px;">
+    <!-- العنوان الرئيسي والمقدمة -->
+    <header>
       <h1>كيف تحرّر القيمة الاقتصادية غير المستغلة في نموذج عملك؟</h1>
       
       <div class="hero-text">
-        اختبر أثر قراراتك — بارامترية كانت أو هيكلية — على البنية التشغيلية والاقتصادية، وشاهد أين تتحرر القيمة قبل التنفيذ.
-      </div>
-
-      <!-- العنوان الفرعي المميز للضمان -->
-      <div class="guarantee-heading">
-        لا أتعاب بلا نتيجة
-      </div>
-
-      <div class="hero-text">
-        ابتداءً من <strong>3,000 ﷼</strong>، نعمل على تحرير قيمة اقتصادية لا تقل عن <strong>10X</strong> رسوم الخدمة خلال <strong>12 شهراً</strong> كحد أقصى، أو يُرد لك الفرق وفق بنود التسوية.
-      </div>
-
-      <!-- زر الإجراء (CTA) مرتبط بصفحة النموذج -->
-      <div class="cta-container">
-        <a href="form.html" class="cta-button">اطلب جلسة الفحص المبدئي</a>
+        نبني تمثيلاً رياضياً انطلاقاً من بيانات منشأتك، للتحقق من اتساق بنيتها المالية والتشغيلية. ونتيح لك اختبار أثر قراراتك وافتراضاتك — بارامترية كانت أو هيكلية — واستكشاف الفرص ومقارنة النتائج قبل التنفيذ.
       </div>
     </header>
 
-    <!-- شارة الثقة ورابط الخصوصية -->
+    <!-- قسم فئات الخدمات -->
+    <section class="services-section">
+      <h2 class="section-title">فئات الخدمة</h2>
+
+      <!-- الخدمة 1: التشخيص -->
+      <div class="service-card">
+        <div class="service-header">
+          <div class="service-name">التشخيص</div>
+          <div class="service-price">3,000 ﷼</div>
+        </div>
+        <div class="service-description">
+          تمثيل البنية المالية والتشغيلية للمنشأة، والتحقق من سلامتها واتساقها، واشتقاق النتائج المترتبة عليها ومقارنتها بالنتائج الفعلية، مع تثبيت خط أساس مرجعي.
+        </div>
+        <div class="service-note">
+          خدمة مستقلة لتشخيص الوضع القائم، وتُشكّل مخرجاتها <strong>الأساس المعتمد</strong> لخدمات الاستكشاف أو تحقيق الأهداف.
+        </div>
+      </div>
+
+      <!-- الخدمة 2: الاستكشاف -->
+      <div class="service-card">
+        <div class="service-header">
+          <div class="service-name">الاستكشاف</div>
+          <div class="service-price">2,000 ﷼</div>
+        </div>
+        <div class="service-description">
+          اختبار استجابة المنشأة للحالات والفرضيات البديلة، وتحليل آثارها المالية والتشغيلية قبل التنفيذ.
+          <ul class="service-bullets">
+            <li><strong>المتغيرات والافتراضات:</strong> تحليل الحساسية وتغيير القيم والمعلمات، مثل الطلب والأسعار والتكاليف ومعدلات التشغيل.</li>
+            <li><strong>التغييرات الهيكلية:</strong> اختبار تغييرات الموارد والمعدات ومسارات التشغيل والطاقة الاستيعابية، منفردة أو مجتمعة.</li>
+            <li><strong>اختبار الإجهاد وتحليل البدائل:</strong> اختبار الظروف والافتراضات الضاغطة، وتحليل القيود والاختناقات والمفاضلات، ومقارنة الاستجابات للبدائل المختلفة.</li>
+          </ul>
+        </div>
+        <div class="service-note">
+          خدمة مستقلة تُقدَّم بناءً على مخرجات <strong>التشخيص المعتمدة</strong>.
+        </div>
+      </div>
+
+      <!-- الخدمة 3: تحقيق الأهداف -->
+      <div class="service-card">
+        <div class="service-header">
+          <div class="service-name">تحقيق الأهداف</div>
+          <div class="service-price">10% من الحد الاقتصادي للمكتسبات</div>
+        </div>
+        <div class="service-description">
+          العمل على تحقيق مستهدفات المنشأة من خلال توظيف التمثيل التشغيلي والاقتصادي، ومتابعة ما يتحقق من مكتسبات اقتصادية نتيجة التغييرات المعتمدة، على ألا تقل قيمتها عن 10 أضعاف تكلفة الخدمة، مع تطبيق التسوية المالية عند عدم بلوغ هذا الحد.
+        </div>
+        <div class="service-note">
+          خدمة مستقلة تُقدَّم بناءً على مخرجات <strong>التشخيص المعتمدة</strong>، دون اشتراط الحصول على خدمة الاستكشاف.
+        </div>
+      </div>
+    </section>
+
+    <!-- زر الإجراء العام (يخدم الفئات الثلاث) -->
+    <div class="cta-container">
+      <a href="form.html" class="cta-button">اطلب الخدمة</a>
+    </div>
+
+    <!-- التذييل: شارة الثقة ورابط الخصوصية -->
     <div class="trust-badge">
-      ممارس معتمد في تحليل وتخطيط الأعمال | مرشد أعمال مسجل في "منشآت"
+      ممارس معتمد في تحليل وتخطيط الأعمال | مرشد أعمال مسجل في «منشآت»
       <br>
       <a href="privacy.html" class="privacy-link">سياسة الخصوصية</a>
     </div>

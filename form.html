@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>طلب فحص - DBM</title>
+    <title>نموذج الطلب - DBM</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -39,6 +39,21 @@
             font-size: 15px;
             margin-bottom: 30px;
         }
+        
+        /* --- عناوين الأقسام --- */
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0A2540;
+            margin-bottom: 16px;
+            margin-top: 30px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #E2E8F0;
+        }
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+        
         .form-group { margin-bottom: 20px; }
         label {
             display: block;
@@ -64,6 +79,152 @@
             background-color: #FFFFFF;
         }
         textarea { resize: vertical; min-height: 100px; }
+        
+        /* --- مربعات اختيار الخدمات --- */
+        .service-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #FAFAFA;
+        }
+        .service-checkbox:hover {
+            border-color: #94A3B8;
+            background: #F8FAFC;
+        }
+        .service-checkbox.selected {
+            border-color: #0A2540;
+            background: #F0F4F8;
+        }
+        .service-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #0A2540;
+            flex-shrink: 0;
+        }
+        .service-checkbox-label {
+            flex-grow: 1;
+            cursor: pointer;
+        }
+        .service-checkbox-name {
+            font-weight: 600;
+            color: #0A2540;
+            font-size: 15px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .service-checkbox-price {
+            font-size: 13px;
+            color: #64748B;
+        }
+        
+        /* --- صندوق الإقرار (يظهر شرطياً) --- */
+        .declaration-box {
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            display: none;
+        }
+        .declaration-box.visible {
+            display: block;
+        }
+        .declaration-box label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #1A1A1A;
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+        .declaration-box input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: #0A2540;
+            flex-shrink: 0;
+        }
+        .add-diagnosis-btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: #0A2540;
+            color: #FFFFFF;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .add-diagnosis-btn:hover {
+            background: #0d2f4f;
+        }
+        
+        /* --- ملخص المقابل المالي --- */
+        .summary-box {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 14px;
+        }
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        .summary-item-name {
+            color: #334155;
+        }
+        .summary-item-price {
+            color: #0A2540;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .summary-note {
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #E2E8F0;
+            line-height: 1.6;
+        }
+        .summary-empty {
+            text-align: center;
+            color: #94A3B8;
+            font-size: 14px;
+            padding: 12px;
+        }
+        
+        /* --- الموافقة والزر --- */
+        .privacy-notice {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #64748B;
+            line-height: 1.6;
+        }
+        .privacy-notice a {
+            color: #0A2540;
+            text-decoration: underline;
+            font-weight: 600;
+        }
         
         .submit-btn {
             width: 100%;
@@ -108,17 +269,36 @@
             color: #059669;
             border: 1px solid #A7F3D0;
         }
+
+        @media (max-width: 768px) {
+            .form-container { padding: 24px 16px; }
+            h1 { font-size: 20px; }
+            .form-subtitle { font-size: 14px; }
+            .section-title { font-size: 15px; }
+            .service-checkbox { padding: 12px; }
+            .service-checkbox-name { font-size: 14px; }
+            .service-checkbox-price { font-size: 12px; }
+            .declaration-box { padding: 12px; }
+            .declaration-box label { font-size: 13px; }
+            .summary-box { padding: 12px; }
+            .summary-item { font-size: 13px; }
+            .submit-btn { font-size: 15px; padding: 12px; }
+        }
     </style>
 </head>
 <body>
 
     <div class="form-container">
-        <h1>طلب جلسة فحص مبدئية</h1>
+        <h1>نموذج الطلب</h1>
         <p class="form-subtitle">املأ البيانات أدناه لدراسة طلبك.</p>
         
         <div id="status-box" class="status-box"></div>
 
         <form id="leads-form">
+            
+            <!-- القسم الأول: بيانات التواصل -->
+            <div class="section-title">بيانات التواصل والمنشأة</div>
+            
             <div class="form-group">
                 <label for="name">الاسم *</label>
                 <input type="text" id="name" required placeholder="الاسم الثلاثي">
@@ -134,17 +314,64 @@
                 <input type="text" id="company" placeholder="اسم المنشأة">
             </div>
 
+            <!-- القسم الثاني: فئات الخدمة -->
+            <div class="section-title">فئات الخدمة</div>
+            
+            <label class="service-checkbox" id="label-diagnosis">
+                <input type="checkbox" id="service-diagnosis" value="diagnosis">
+                <div class="service-checkbox-label">
+                    <span class="service-checkbox-name">التشخيص</span>
+                    <span class="service-checkbox-price">3,000 ﷼</span>
+                </div>
+            </label>
+
+            <label class="service-checkbox" id="label-exploration">
+                <input type="checkbox" id="service-exploration" value="exploration">
+                <div class="service-checkbox-label">
+                    <span class="service-checkbox-name">الاستكشاف</span>
+                    <span class="service-checkbox-price">2,000 ﷼</span>
+                </div>
+            </label>
+
+            <label class="service-checkbox" id="label-goals">
+                <input type="checkbox" id="service-goals" value="goals">
+                <div class="service-checkbox-label">
+                    <span class="service-checkbox-name">تحقيق الأهداف</span>
+                    <span class="service-checkbox-price">10% من الحد الاقتصادي للمكتسبات</span>
+                </div>
+            </label>
+
+            <!-- صندوق الإقرار (يظهر عند اختيار الاستكشاف أو الأهداف بدون التشخيص) -->
+            <div class="declaration-box" id="declaration-box">
+                <label>
+                    <input type="checkbox" id="has-valid-diagnosis">
+                    <span>أقرّ بوجود مخرجات تشخيص معتمدة لم يمضِ عليها أكثر من 6 أشهر؛ وإلا فسأدرج خدمة التشخيص ضمن طلبي.</span>
+                </label>
+                <button type="button" class="add-diagnosis-btn" id="add-diagnosis-btn">+ إضافة خدمة التشخيص</button>
+            </div>
+
+            <!-- القسم الثالث: الملخص والملاحظات -->
+            <div class="section-title">ملخص المقابل المالي</div>
+            
+            <div class="summary-box" id="summary-box">
+                <div class="summary-empty" id="summary-empty">لم يتم اختيار أي خدمة بعد</div>
+                <div id="summary-items"></div>
+                <div class="summary-note" id="summary-note" style="display: none;">
+                    المقابل الثابت ظاهر في البنود أعلاه. نسبة «تحقيق الأهداف» تُحدد عند الاتفاق على الحالة وفق ضوابط القياس المتفق عليها.
+                </div>
+            </div>
+
             <div class="form-group">
                 <label for="notes">ملاحظات إضافية (اختياري)</label>
-                <textarea id="notes" placeholder="أخبرنا المزيد عن التغييرات التي تفكر فيها، أو أي معلومات تود مشاركتها..."></textarea>
+                <textarea id="notes" placeholder="أخبرنا عن منشأتك أو ما ترغب في دراسته أو تحقيقه، وأي معلومات إضافية تود مشاركتها."></textarea>
             </div>
 
-            <!-- جملة الموافقة على سياسة الخصوصية -->
-            <div style="text-align: center; margin-bottom: 20px; font-size: 13px; color: #64748B; line-height: 1.6;">
-                بإرسال هذا النموذج، فإنك توافق على <a href="privacy.html" style="color: #0A2540; text-decoration: underline; font-weight: 600;">سياسة الخصوصية</a> الخاصة بنا.
+            <!-- الموافقة والزر -->
+            <div class="privacy-notice">
+                بإرسال هذا النموذج، فإنك توافق على <a href="privacy.html">سياسة الخصوصية</a> الخاصة بنا.
             </div>
 
-            <button type="submit" id="submit-btn" class="submit-btn">إرسال طلب الفحص</button>
+            <button type="submit" id="submit-btn" class="submit-btn">إرسال الطلب</button>
             
             <a href="index.html" class="back-link">← العودة إلى الصفحة الرئيسية</a>
         </form>
@@ -161,9 +388,105 @@
         const submitBtn = document.getElementById('submit-btn');
         const statusBox = document.getElementById('status-box');
 
+        // عناصر الخدمات
+        const cbDiagnosis = document.getElementById('service-diagnosis');
+        const cbExploration = document.getElementById('service-exploration');
+        const cbGoals = document.getElementById('service-goals');
+        const labelDiagnosis = document.getElementById('label-diagnosis');
+        const labelExploration = document.getElementById('label-exploration');
+        const labelGoals = document.getElementById('label-goals');
+        const declarationBox = document.getElementById('declaration-box');
+        const cbValidDiagnosis = document.getElementById('has-valid-diagnosis');
+        const addDiagnosisBtn = document.getElementById('add-diagnosis-btn');
+        const summaryItems = document.getElementById('summary-items');
+        const summaryEmpty = document.getElementById('summary-empty');
+        const summaryNote = document.getElementById('summary-note');
+
+        // تحديث حالة التمييز البصري للبطاقات
+        function updateCheckboxStyles() {
+            labelDiagnosis.classList.toggle('selected', cbDiagnosis.checked);
+            labelExploration.classList.toggle('selected', cbExploration.checked);
+            labelGoals.classList.toggle('selected', cbGoals.checked);
+        }
+
+        // تحديث صندوق الإقرار
+        function updateDeclaration() {
+            const needsDeclaration = (cbExploration.checked || cbGoals.checked) && !cbDiagnosis.checked;
+            declarationBox.classList.toggle('visible', needsDeclaration);
+            if (!needsDeclaration) {
+                cbValidDiagnosis.checked = false;
+            }
+        }
+
+        // تحديث الملخص المالي
+        function updateSummary() {
+            const items = [];
+            let hasAny = false;
+
+            if (cbDiagnosis.checked) {
+                items.push({ name: 'التشخيص', price: '3,000 ﷼' });
+                hasAny = true;
+            }
+            if (cbExploration.checked) {
+                items.push({ name: 'الاستكشاف', price: '2,000 ﷼' });
+                hasAny = true;
+            }
+            if (cbGoals.checked) {
+                items.push({ name: 'تحقيق الأهداف', price: '10% من الحد الاقتصادي للمكتسبات' });
+                hasAny = true;
+            }
+
+            summaryEmpty.style.display = hasAny ? 'none' : 'block';
+            summaryNote.style.display = hasAny ? 'block' : 'none';
+
+            summaryItems.innerHTML = items.map(item => `
+                <div class="summary-item">
+                    <span class="summary-item-name">${item.name}</span>
+                    <span class="summary-item-price">${item.price}</span>
+                </div>
+            `).join('');
+        }
+
+        // مستمعو الأحداث
+        [cbDiagnosis, cbExploration, cbGoals].forEach(cb => {
+            cb.addEventListener('change', () => {
+                updateCheckboxStyles();
+                updateDeclaration();
+                updateSummary();
+            });
+        });
+
+        // زر إضافة التشخيص السريع
+        addDiagnosisBtn.addEventListener('click', () => {
+            cbDiagnosis.checked = true;
+            updateCheckboxStyles();
+            updateDeclaration();
+            updateSummary();
+        });
+
+        // التحقق من صحة النموذج قبل الإرسال
+        function validateForm() {
+            if (!cbDiagnosis.checked && !cbExploration.checked && !cbGoals.checked) {
+                return 'يرجى اختيار خدمة واحدة على الأقل.';
+            }
+            if ((cbExploration.checked || cbGoals.checked) && !cbDiagnosis.checked && !cbValidDiagnosis.checked) {
+                return 'يرجى الإقرار بوجود تشخيص معتمد أو إضافة خدمة التشخيص.';
+            }
+            return null;
+        }
+
+        // إرسال النموذج
         form.addEventListener('submit', async function(e) {
             e.preventDefault();
             
+            const validationError = validateForm();
+            if (validationError) {
+                statusBox.className = 'status-box error-box';
+                statusBox.textContent = '⚠️ ' + validationError;
+                statusBox.style.display = 'block';
+                return;
+            }
+
             statusBox.style.display = 'none';
             submitBtn.disabled = true;
             submitBtn.textContent = 'جاري الإرسال...';
@@ -172,7 +495,11 @@
                 name: document.getElementById('name').value.trim(),
                 email: document.getElementById('email').value.trim(),
                 company: document.getElementById('company').value.trim() || null,
-                notes: document.getElementById('notes').value.trim() || null
+                notes: document.getElementById('notes').value.trim() || null,
+                service_diagnosis: cbDiagnosis.checked,
+                service_exploration: cbExploration.checked,
+                service_goals: cbGoals.checked,
+                has_valid_diagnosis: cbValidDiagnosis.checked
             };
 
             try {
@@ -186,6 +513,9 @@
                 statusBox.textContent = '✅ تم إرسال طلبك بنجاح!';
                 statusBox.style.display = 'block';
                 form.reset();
+                updateCheckboxStyles();
+                updateDeclaration();
+                updateSummary();
                 
                 setTimeout(() => {
                     window.location.href = 'thank-you.html';
@@ -196,7 +526,7 @@
                 statusBox.textContent = '❌ حدث خطأ: ' + err.message;
                 statusBox.style.display = 'block';
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'إرسال طلب الفحص';
+                submitBtn.textContent = 'إرسال الطلب';
             }
         });
     </script>
